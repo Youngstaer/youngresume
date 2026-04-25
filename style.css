@@ -1,0 +1,338 @@
+
+    :root {
+      --accent: #e07a3a;
+      --accent2: #f0a050;
+      --light: #f5f9ff;
+      --dark: #0d1e2e;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family: 'Raleway', sans-serif;
+      color: var(--dark);
+      overflow-x: hidden;
+      background: var(--sky-top);
+    }
+
+    .world-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background: url('sky1.png') center center / cover no-repeat;
+        overflow: hidden;
+    }
+    /* sun reflection on sea */
+    .world-bg::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 22%;
+      background: linear-gradient(180deg,
+        rgba(90,190,230,0.0) 0%,
+        rgba(26,144,200,0.55) 10%,
+        rgba(14,90,155,0.75) 40%,
+        rgba(6,54,80,0.95) 100%
+      );
+    }
+
+    /* ── PAGE WRAPPER ── */
+    .page-wrapper {
+      position: relative;
+      z-index: 10;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,28,46,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 2.5px solid var(--accent);
+      padding: 0 2.5rem; height: 54px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Lora', serif;
+      font-weight: 700; font-size: 1.05rem;
+      color: white; letter-spacing: 0.08em;
+    }
+    nav ul { list-style:none; display:flex; gap:2rem; }
+    nav ul li a {
+      font-weight: 600; font-size: 0.78rem;
+      color: rgba(220,240,255,0.75);
+      text-decoration: none; letter-spacing: 0.12em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    nav ul li a:hover { color: var(--accent); }
+
+    /* ── HEADER ── */
+    header {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 5rem 2rem 4rem;
+      text-align: center; position: relative;
+    }
+    
+    .header-name {
+      font-family: 'Lora', serif;
+      font-weight: 700;
+      font-size: clamp(3rem,8.5vw,6.5rem);
+      color: #1a3a5c;
+      text-shadow: 0 2px 0 rgba(10,60,120,0.5), 0 10px 40px rgba(0,0,0,0.3), 0 0 80px rgba(180,220,255,0.3);
+      animation: fadeUp 1s ease both;
+    }
+    .header-subtitle {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 300; font-size: 1rem;
+      color: #1a3a5c;
+      letter-spacing: 0.38em; text-transform: uppercase;
+      margin-top: 1rem;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: #1a3a5c;
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      animation: bounce 2.2s ease-in-out infinite;
+    }
+    .scroll-hint::after{content:'↓';font-size:1.4rem;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+
+    /* ── GLASS ── */
+    .glass {
+      background: rgba(10,40,80,0.35);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(120,200,255,0.22);
+      border-radius: 22px;
+      box-shadow: 0 12px 50px rgba(0,30,70,0.35);
+    }
+
+    /* ── SECTION: PHOTO + EXPERIENCE ── */
+    #about { padding: 3rem 1.5rem 0; }
+    .section-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 2rem; align-items: start;
+    }
+    .photo-col {
+      display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
+    }
+    .photo-card {
+      width: 100%; aspect-ratio: 1;
+      border-radius: 50%; overflow: hidden;
+      border: 5px solid rgba(120,200,255,0.45);
+      box-shadow: 0 0 0 3px rgba(90,173,224,0.3), 0 18px 55px rgba(0,0,0,0.35);
+      transition: transform 0.4s;
+    }
+    .photo-card:hover{ transform:scale(1.04); }
+    .photo-card img { width:100%; height:100%; object-fit:cover; object-position:center top; }
+    .photo-quote {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #1a3a5c;
+      text-align: center;
+      line-height: 1.65;
+      padding: 0.8rem 1.2rem;
+      border-left: 3px solid var(--accent);
+      background: rgba(255,255,255,0.06);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .exp-card { padding: 2rem; }
+    .exp-card h2 {
+      font-family: 'Lora', serif; font-size: 1.5rem; color: white;
+      margin-bottom: 1.4rem;
+      border-left: 4px solid var(--accent); padding-left: 0.9rem;
+    }
+    .exp-item { margin-bottom: 1.3rem; padding-left: 1rem; border-left: 2px solid rgba(120,200,255,0.2); }
+    .exp-item .year {
+      font-weight: 600; font-size: 0.7rem; color: var(--accent2);
+      letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .exp-item .title { font-weight: 700; color: white; font-size: 0.98rem; margin: 0.2rem 0; }
+    .exp-item .desc { font-size: 0.83rem; color: #1a3a5c; line-height: 1.68; }
+
+    /* ── SKILLS ── */
+    #skills { padding: 2rem 1.5rem; }
+    .skills-card { padding: 2.5rem; }
+    .skills-label {
+      text-align:center; font-size:0.7rem; font-weight:600;
+      letter-spacing:0.32em; text-transform:uppercase; color:#1a3a5c;
+      margin-bottom:0.4rem;
+    }
+    .skills-heading {
+      text-align:center; font-family:'Lora',serif;
+      font-size:1.85rem; font-weight:700; color:white; margin-bottom:0.4rem;
+    }
+    .skills-sub { text-align:center; font-size:0.8rem; color:#1a3a5c; margin-bottom:2.5rem; }
+    .skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+    .skill-item { display:flex; flex-direction:column; align-items:center; gap:0.8rem; }
+    .skill-ring { position:relative; width:90px; height:90px; }
+    .skill-ring svg { transform:rotate(-90deg); width:90px; height:90px; }
+    .bg-c { fill:none; stroke:rgba(120,200,255,0.14); stroke-width:8; }
+    .pr-c {
+      fill:none; stroke:var(--accent); stroke-width:8; stroke-linecap:round;
+      stroke-dasharray:226; stroke-dashoffset:226;
+      transition:stroke-dashoffset 1.7s cubic-bezier(0.4,0,0.2,1);
+    }
+    .pct-text {
+      position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+      font-weight:800; font-size:1.05rem; color:white;
+    }
+    .skill-name {
+      font-weight:700; font-size:0.76rem;
+      letter-spacing:0.15em; text-transform:uppercase; color:white;
+    }
+    .skill-desc { font-size:0.74rem; color:#1a3a5c; text-align:center; line-height:1.5; }
+
+    /* ── ARTICLE ── */
+    #article { padding: 0 1.5rem 3rem; }
+    .sec-label {
+      font-size:0.7rem; font-weight:600; letter-spacing:0.3em;
+      text-transform:uppercase; color:rgba(160,210,255,0.5);
+      text-align:center; margin-bottom:0.5rem;
+    }
+    .sec-heading {
+      font-family:'Lora',serif; font-size:1.95rem; font-weight:700;
+      color:white; text-align:center; margin-bottom:2rem;
+    }
+    .article-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .article-card { padding:1.8rem 1.5rem; transition:transform 0.3s; }
+    .article-card:hover { transform:translateY(-7px); }
+    .article-card .emoji { font-size:2.3rem; margin-bottom:0.8rem; display:block; }
+    .article-card h3 {
+      font-family:'Lora',serif; font-size:1.05rem; font-weight:700;
+      color:white; margin-bottom:0.6rem;
+    }
+    .article-card p { font-size:0.83rem; color:#1a3a5c; line-height:1.7; }
+
+    /* full-width card for pc build */
+    .article-wide {
+      margin-top: 1.5rem;
+      padding: 1.8rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .article-wide img {
+      width: 100%; border-radius: 14px;
+      border: 2px solid rgba(120,200,255,0.2);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+    .article-wide-text .emoji { font-size:2.3rem; display:block; margin-bottom:0.8rem; }
+    .article-wide-text h3 {
+      font-family:'Lora',serif; font-size:1.15rem; font-weight:700;
+      color:white; margin-bottom:0.7rem;
+    }
+    .article-wide-text p { font-size:0.83rem; color:#1a3a5c; line-height:1.7; }
+
+    /* certificate card */
+    .cert-card {
+      margin-top: 1.5rem;
+      padding: 1.8rem 2rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .cert-card .cert-text .emoji { font-size:2.3rem; display:block; margin-bottom:0.8rem; }
+    .cert-card .cert-text h3 {
+      font-family:'Lora',serif; font-size:1.15rem; font-weight:700;
+      color:white; margin-bottom:0.7rem;
+    }
+    .cert-card .cert-text p { font-size:0.83rem; color:#1a3a5c; line-height:1.7; }
+    .cert-card img {
+      width:100%; border-radius:14px;
+      border: 2px solid rgba(120,200,255,0.2);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background:rgba(5,15,28,0.94); backdrop-filter:blur(14px);
+      border-top:2.5px solid var(--accent);
+      padding:2rem 2.5rem;
+      display:flex; align-items:center; justify-content:space-between;
+      color:rgba(180,215,255,0.45); font-size:0.8rem;
+    }
+    .footer-name {
+      font-family:'Lora',serif; font-weight:700;
+      font-size:1.15rem; color:white;
+    }
+    .footer-links { display:flex; gap:1.5rem; }
+    .footer-links a {
+      color:white; text-decoration:none;
+      font-size:0.78rem; letter-spacing:0.1em; transition:color 0.2s;
+    }
+    .footer-links a:hover { color:var(--accent); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+
+  /* NAVIGATION */
+  nav {
+    padding: 0 1rem;
+  }
+  nav ul {
+    gap: 0.8rem;
+  }
+  nav ul li a {
+    font-size: 0.65rem;
+  }
+
+  /* HEADER */
+  .header-name {
+    font-size: 2.5rem;
+  }
+  .header-subtitle {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+  }
+
+  /* PHOTO + EXPERIENCE */
+  .section-inner {
+    grid-template-columns: 1fr;
+  }
+  .photo-card {
+    width: 70%;
+    margin: 0 auto;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .skills-heading {
+    font-size: 1.4rem;
+  }
+
+  /* ARTICLE CARDS */
+  .article-grid {
+    grid-template-columns: 1fr;
+  }
+  .article-wide {
+    grid-template-columns: 1fr;
+  }
+  .cert-card {
+    grid-template-columns: 1fr;
+  }
+
+  /* FOOTER */
+  footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+}
